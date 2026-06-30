@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo Application</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 1000px;
+      margin: 30px auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    input,
+    select {
+      padding: 10px;
+      margin: 5px;
+      width: 250px;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f4f4f4;
+    }
+
+    a {
+      color: red;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Todo Application</h1>
+
+<form action="/add-task" method="POST">
+  <input type="text" name="title" placeholder="Enter Title" required>
+
+  <select name="priority">
+    <option value="High">High</option>
+    <option value="Medium">Medium</option>
+    <option value="Low">Low</option>
+  </select>
+
+  <button type="submit">Add Task</button>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <tr th:each="task : ${tasks}">
+    <td th:text="${task.id}"></td>
+    <td th:text="${task.title}"></td>
+    <td th:text="${task.priority}"></td>
+    <td th:text="${task.status}"></td>
+    <td>
+      <a th:href="@{/delete-task/{id}(id=${task.id})}"onclick="confirmDelete()">Delete</a><br>
+      <a th:href="@{/update-status/{id}(id=${task.id})}">update</a>
+    </td>
+  </tr>
+</table>
+<script>
+  function confirmDelete(){
+    return confirm("Are you sure want to delete?")
+  }
+</script>
+</body>
+</html>
